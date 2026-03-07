@@ -79,12 +79,12 @@
         z-index: 1;
         max-width: 1320px;
         margin: 0 auto;
-        padding: 24px 20px 30px;
+        padding: clamp(14px, 3vw, 24px) clamp(14px, 3.2vw, 20px) calc(30px + env(safe-area-inset-bottom, 0px));
       }
 
       .topbar {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 16px;
         margin-bottom: 14px;
@@ -142,13 +142,14 @@
         background: var(--panel);
         backdrop-filter: blur(10px);
         box-shadow: 0 20px 60px rgba(91, 70, 42, 0.12);
+        overflow: hidden;
       }
 
       .hero {
         margin-bottom: 16px;
-        padding: 18px;
+        padding: clamp(16px, 3vw, 22px);
         display: grid;
-        grid-template-columns: 1.4fr 1fr;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
         gap: 16px;
         background:
           linear-gradient(135deg, rgba(253, 249, 243, 0.95), rgba(244, 236, 225, 0.95)),
@@ -157,8 +158,8 @@
 
       .hero-title {
         margin: 0;
-        font-size: 30px;
-        line-height: 1.25;
+        font-size: clamp(28px, 4vw, 38px);
+        line-height: 1.22;
         letter-spacing: 0.01em;
       }
 
@@ -195,6 +196,7 @@
       .hero-stats {
         display: grid;
         gap: 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .stat {
@@ -220,7 +222,7 @@
 
       .layout {
         display: grid;
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
         gap: 16px;
       }
 
@@ -228,7 +230,7 @@
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        min-height: 76vh;
+        min-height: min(76vh, 920px);
       }
 
       .chat-head {
@@ -269,7 +271,8 @@
 
       .messages {
         padding: 16px;
-        height: calc(100vh - 440px);
+        height: clamp(340px, 44dvh, 560px);
+        min-height: 340px;
         overflow: auto;
         display: flex;
         flex-direction: column;
@@ -277,7 +280,7 @@
       }
 
       .msg {
-        max-width: 90%;
+        max-width: min(90%, 720px);
         padding: 12px 14px;
         border-radius: 14px;
         line-height: 1.72;
@@ -321,6 +324,7 @@
         padding: 12px;
         display: flex;
         gap: 10px;
+        align-items: flex-end;
         background: var(--panel-strong);
       }
 
@@ -333,7 +337,7 @@
 
       textarea {
         width: 100%;
-        min-height: 66px;
+        min-height: 76px;
         max-height: 180px;
         resize: vertical;
         border-radius: 11px;
@@ -341,7 +345,7 @@
         background: rgba(255, 250, 244, 0.95);
         color: var(--text);
         padding: 11px 12px;
-        font-size: 14px;
+        font-size: 16px;
       }
 
       textarea::placeholder { color: #9b8d7a; }
@@ -351,6 +355,13 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+      }
+
+      .tools-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
       }
 
       .upload-btn {
@@ -428,13 +439,15 @@
         font-weight: 700;
         padding: 0 18px;
         cursor: pointer;
-        min-width: 84px;
+        min-width: 96px;
+        min-height: 48px;
+        flex-shrink: 0;
       }
 
       #sendBtn:disabled { opacity: 0.6; cursor: not-allowed; }
 
       .panel {
-        padding: 14px;
+        padding: 16px;
         overflow: auto;
       }
 
@@ -497,6 +510,7 @@
       .search-links {
         display: grid;
         gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .search-links a {
@@ -518,12 +532,12 @@
         margin: 0;
         font-size: 14px;
         font-weight: 700;
-        color: #f6e2bf;
+        color: #5d4830;
       }
 
       .company-note {
         margin-top: 6px;
-        color: #decaa8;
+        color: #7a6851;
         font-size: 12px;
         line-height: 1.7;
       }
@@ -553,14 +567,232 @@
       }
 
       @media (max-width: 1100px) {
-        .hero { grid-template-columns: 1fr; }
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .hero-stats {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 1040px) {
         .layout { grid-template-columns: 1fr; }
-        .messages { height: 52vh; }
         .topbar { flex-direction: column; align-items: flex-start; }
-        .hero-title { font-size: 24px; }
+      }
+
+      @media (max-width: 760px) {
+        body::before,
+        body::after {
+          width: 360px;
+          height: 360px;
+          filter: blur(96px);
+        }
+
+        .mesh {
+          background-size: 28px 28px;
+          mask-image: radial-gradient(circle at center, black 44%, transparent 100%);
+        }
+
+        .page {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        .topbar {
+          gap: 12px;
+          margin-bottom: 12px;
+        }
+
+        .brand {
+          gap: 10px;
+          align-items: flex-start;
+        }
+
+        .logo {
+          width: 38px;
+          height: 38px;
+          border-radius: 11px;
+          font-size: 12px;
+        }
+
+        .brand-title {
+          font-size: 14px;
+          line-height: 1.4;
+        }
+
+        .brand-sub {
+          font-size: 11px;
+        }
+
+        .tags {
+          width: 100%;
+          gap: 6px;
+        }
+
+        .tag {
+          font-size: 11px;
+          padding: 4px 8px;
+        }
+
+        .card {
+          border-radius: 18px;
+        }
+
+        .hero {
+          padding: 16px;
+          gap: 14px;
+        }
+
+        .hero-title {
+          font-size: 26px;
+        }
+
+        .hero-desc {
+          font-size: 13px;
+          line-height: 1.82;
+        }
+
+        .hero-pills {
+          gap: 6px;
+        }
+
+        .hero-pill {
+          font-size: 11px;
+          padding: 5px 9px;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .stat {
+          padding: 11px 12px;
+        }
+
+        .chat-shell {
+          min-height: auto;
+        }
+
+        .chat-head {
+          padding: 16px 14px 14px;
+        }
+
+        .chat-title {
+          font-size: 17px;
+        }
+
+        .chat-desc,
+        .muted {
+          font-size: 12px;
+        }
+
+        .chat-badges {
+          gap: 6px;
+        }
+
+        .chat-badge {
+          font-size: 10px;
+          padding: 4px 8px;
+        }
+
+        .messages {
+          padding: 14px;
+          height: min(46dvh, 420px);
+          min-height: 280px;
+          gap: 10px;
+        }
+
+        .msg {
+          max-width: 100%;
+          padding: 11px 12px;
+          font-size: 14px;
+          line-height: 1.68;
+        }
+
+        .msg-images img,
+        .thumb img {
+          width: 68px;
+          height: 68px;
+        }
+
+        .composer-wrap {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+          padding: 12px;
+        }
+
+        .composer {
+          gap: 10px;
+        }
+
+        textarea {
+          min-height: 108px;
+          padding: 12px;
+        }
+
+        .tools-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .tools-actions {
+          width: 100%;
+        }
+
+        .upload-btn,
+        .voice-btn {
+          min-height: 36px;
+        }
+
+        .small-muted {
+          font-size: 11px;
+        }
+
+        #sendBtn {
+          width: 100%;
+          min-height: 50px;
+          padding: 0 16px;
+        }
+
+        .panel {
+          padding: 14px;
+        }
+
+        .section-title {
+          font-size: 14px;
+        }
+
+        .kv {
+          padding: 9px 10px;
+        }
+
+        .search-links {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .hero-title {
+          font-size: 23px;
+        }
+
+        .hero-desc {
+          font-size: 12px;
+        }
+
+        .messages {
+          height: 42dvh;
+          min-height: 250px;
+        }
+
+        .upload-btn,
+        .voice-btn {
+          width: 100%;
+          justify-content: center;
+        }
       }
     </style>
   </head>
@@ -638,7 +870,7 @@
             <div class="composer">
               <textarea id="input" placeholder="输入业主需求，或上传参考图。例：130平改善型住房，预算55万，偏现代克制但要有温暖木质感，收纳必须强..."></textarea>
               <div class="tools-row">
-                <div style="display:flex; gap:8px; align-items:center;">
+                <div class="tools-actions">
                   <label class="upload-btn">
                     <input id="fileInput" type="file" accept="image/*" multiple />
                     + 添加参考图
